@@ -1,0 +1,96 @@
+[gd_scene load_steps=15 format=3 uid="uid://c72d5wh7m3mp5"]
+
+[ext_resource type="Script" uid="uid://g61iq47k2bxc" path="res://scripts/witch.gd" id="1_p6b3e"]
+[ext_resource type="Texture2D" uid="uid://bjl4awc04avs5" path="res://assets/myWitch/idle.png" id="2_xk447"]
+[ext_resource type="Texture2D" uid="uid://xeu3epfrcy18" path="res://assets/myWitch/walking.png" id="3_53435"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6b3e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrkn2"]
+atlas = ExtResource("2_xk447")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vid1f"]
+atlas = ExtResource("2_xk447")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g4oy"]
+atlas = ExtResource("2_xk447")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80ajc"]
+atlas = ExtResource("2_xk447")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tw4fk"]
+atlas = ExtResource("2_xk447")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3scmd"]
+atlas = ExtResource("3_53435")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xb01y"]
+atlas = ExtResource("3_53435")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aspqt"]
+atlas = ExtResource("3_53435")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4ghg"]
+atlas = ExtResource("3_53435")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gyfn7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrkn2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vid1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g4oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80ajc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tw4fk")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3scmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xb01y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aspqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4ghg")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[node name="witch" type="CharacterBody2D"]
+script = ExtResource("1_p6b3e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 10)
+shape = SubResource("RectangleShape2D_p6b3e")
+
+[node name="witchAnimation" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gyfn7")
+animation = &"walking"
+frame = 2
+frame_progress = 0.0152251
