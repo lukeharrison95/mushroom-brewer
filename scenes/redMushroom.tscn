@@ -1,0 +1,148 @@
+[gd_scene load_steps=21 format=3 uid="uid://b1rsxlefd5stp"]
+
+[ext_resource type="Texture2D" uid="uid://ivjo0n3ydfcy" path="res://assets/red-mushroom/idle.png" id="1_6a76i"]
+[ext_resource type="Script" uid="uid://cfbypwfdbadab" path="res://scripts/red_mushroom.gd" id="1_bxcc1"]
+[ext_resource type="Texture2D" uid="uid://g45vvwxapd8h" path="res://assets/red-mushroom/collecting.png" id="2_ybmll"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bxcc1"]
+height = 26.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x55f7"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f0i5"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdhx8"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qr03l"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdfqq"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmssi"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aduxp"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sygy"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp4t2"]
+atlas = ExtResource("2_ybmll")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybmll"]
+atlas = ExtResource("1_6a76i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5evy"]
+atlas = ExtResource("1_6a76i")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqboa"]
+atlas = ExtResource("1_6a76i")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7amvl"]
+atlas = ExtResource("1_6a76i")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytblg"]
+atlas = ExtResource("1_6a76i")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_851n8"]
+atlas = ExtResource("1_6a76i")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x55f7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x55f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f0i5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdhx8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qr03l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdfqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmssi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aduxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sygy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gp4t2")
+}],
+"loop": false,
+"name": &"collect",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybmll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5evy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqboa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7amvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytblg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_851n8")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="RedMushroom" type="StaticBody2D"]
+top_level = true
+z_index = 1
+collision_layer = 4
+collision_mask = 2
+input_pickable = true
+script = ExtResource("1_bxcc1")
+
+[node name="idleTimer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_bxcc1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_x55f7")
+animation = &"collect"
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="idleTimer" to="." method="_on_timer_timeout"]

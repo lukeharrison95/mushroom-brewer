@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://cambf6ug36j2a"]
+
+[ext_resource type="Script" uid="uid://dunhsm3wetkds" path="res://scripts/mushroom_spawner.gd" id="1_eisir"]
+
+[node name="MushroomSpawner" type="Node2D"]
+script = ExtResource("1_eisir")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 10.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

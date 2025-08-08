@@ -7,7 +7,7 @@ const SPEED = 100.0
 func _ready() -> void:
 	animated_sprite_2d.play("idle")
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed("Left"):
 		move_player(-1,0)
 	elif Input.is_action_pressed("Right"):
